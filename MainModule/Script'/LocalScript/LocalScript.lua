@@ -1,0 +1,25 @@
+local Player = game:GetService("Players").LocalPlayer
+
+local Char = Player.Character
+--	local Event = Char:WaitForChild("UserInput_Event")
+
+local UIS = game:GetService("UserInputService")
+
+local input = function(io,a)
+	if a then return end
+	local io = {KeyCode=io.KeyCode,UserInputType=io.UserInputType,UserInputState=io.UserInputState}
+	local Event = Char:WaitForChild("UserInput_Event")
+	Event:FireServer(io)
+end
+UIS.InputBegan:Connect(input)
+UIS.InputEnded:Connect(input)
+local Changed = false
+local Mouse = Player:GetMouse()
+local h,t = Mouse.Hit,Mouse.Target
+while wait(1/30) do
+	if h~=Mouse.Hit or t~=Mouse.Target then
+		local Event = Char:WaitForChild("UserInput_Event")
+		Event:FireServer({isMouse=true,Target=Mouse.Target,Hit=Mouse.Hit})
+		h,t=Mouse.Hit,Mouse.Target
+	end
+end
